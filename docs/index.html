@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>py-skeleton — Documentación de Ingeniería</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+    h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; margin-top: 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 32px; }
+    .badge {
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 24px 0 36px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .card h3 { margin-top: 0; color: var(--accent); font-size: 1.05rem; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 0.94rem; }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { padding-left: 20px; }
+    li { margin: 6px 0; }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>py-skeleton</h1>
+    <p class="subtitle">
+      Repositorio plantilla de ingeniería de software en Python 3.12 con CI/CD, seguridad Shift-Left,
+      entorno reproducible y documentación de decisiones arquitectónicas (ADRs).
+    </p>
+
+    <div class="badges">
+      <span class="badge">Python 3.12 + uv</span>
+      <span class="badge">FastAPI + OpenAPI</span>
+      <span class="badge">Ruff + Mypy + Pytest</span>
+      <span class="badge">Docker Multi-Stage (non-root)</span>
+      <span class="badge">CodeQL + Dependabot</span>
+      <span class="badge">Release Please</span>
+    </div>
+
+    <h2>Pilares de la Plantilla</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Calidad Automática (CI)</h3>
+        <p>Cada Pull Request ejecuta Ruff (lint y formato), Mypy en modo estricto, Pytest con cobertura y smoke test en Docker.</p>
+      </div>
+      <div class="card">
+        <h3>2. Seguridad Shift-Left</h3>
+        <p>CodeQL para análisis estático, Dependabot para dependencias, Secret Scanning, SECURITY.md y contenedor no-root.</p>
+      </div>
+      <div class="card">
+        <h3>3. Entorno Reproducible</h3>
+        <p>Lockfile determinista con <code>uv.lock</code>, Docker multi-stage y DevContainer listo para GitHub Codespaces.</p>
+      </div>
+      <div class="card">
+        <h3>4. Gobernanza y Releases</h3>
+        <p>CODEOWNERS, plantillas YAML de Issues, checklist de PR, ADRs y versionado semántico automático con Release Please.</p>
+      </div>
+    </div>
+
+    <h2>Inicio Rápido</h2>
+    <pre><code>uv sync
+uv run ruff check . &amp;&amp; uv run mypy src &amp;&amp; uv run pytest -v --cov=src
+uv run uvicorn app.main:app --reload</code></pre>
+
+    <h2>Decisiones de Arquitectura (ADRs)</h2>
+    <ul>
+      <li><a href="https://github.com/seukod/py-skeleton/blob/main/SPEC.md">SPEC.md — Especificación y alcance del proyecto</a></li>
+      <li><a href="https://github.com/seukod/py-skeleton/blob/main/docs/adr/001-stack-python-uv-ruff.md">ADR-001 — Elección del stack Python 3.12 + uv + ruff + mypy + FastAPI</a></li>
+      <li><a href="https://github.com/seukod/py-skeleton/blob/main/docs/adr/002-branching-y-versionado.md">ADR-002 — GitHub Flow y versionado automático con Release Please</a></li>
+      <li><a href="https://github.com/seukod/py-skeleton/blob/main/docs/adr/003-seguridad-shift-left.md">ADR-003 — Estrategia de seguridad Shift-Left</a></li>
+    </ul>
+
+    <footer>
+      Publicada automáticamente mediante GitHub Actions → GitHub Pages ·
+      <a href="https://github.com/seukod/py-skeleton">Ver repositorio en GitHub (@seukod)</a>
+    </footer>
+  </main>
+</body>
+</html>

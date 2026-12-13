@@ -1,0 +1,9 @@
+# Propietario por defecto de todo el repositorio
+* @seukod
+
+# Cambios en pipelines CI/CD, seguridad y gobernanza requieren revisión explícita
+/.github/ @seukod
+
+# Cambios en decisiones de arquitectura (ADRs) y especificación
+/docs/adr/ @seukod
+/SPEC.md @seukod

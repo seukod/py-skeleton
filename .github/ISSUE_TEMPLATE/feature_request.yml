@@ -1,0 +1,31 @@
+name: Solicitud de Funcionalidad
+description: Proponer una mejora o nueva capacidad para la plantilla
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué problema resuelve?
+      description: Describe la necesidad desde el punto de vista de ingeniería o usuario.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solución propuesta
+      description: Explica qué te gustaría implementar.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación
+      placeholder: |
+        - [ ] Criterio 1
+        - [ ] Tests automatizados agregados
+        - [ ] Documentación actualizada
+    validations:
+      required: true
