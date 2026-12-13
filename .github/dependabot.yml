@@ -7,6 +7,14 @@ updates:
     labels:
       - "dependencies"
       - "python"
+    groups:
+      python-dev:
+        dependency-type: "development"
+      python-prod:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "docker"
     directory: "/"
@@ -15,6 +23,10 @@ updates:
     labels:
       - "dependencies"
       - "docker"
+    groups:
+      docker-base:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -23,3 +35,7 @@ updates:
     labels:
       - "dependencies"
       - "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
