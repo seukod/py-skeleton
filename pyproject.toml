@@ -1,6 +1,6 @@
 [project]
 name = "py-skeleton"
-version = "0.1.0"
+version = "0.1.1"
 description = "Plantilla Golden Path de ingeniería de software en Python con FastAPI, uv, CI/CD, seguridad Shift-Left y entorno reproducible."
 readme = "README.md"
 requires-python = ">=3.12"
