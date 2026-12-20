@@ -5,7 +5,7 @@ description = "Plantilla Golden Path de ingeniería de software en Python con Fa
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.115.0,<1.0.0",
+    "fastapi>=0.168.1,<1.0.0",
     "uvicorn[standard]>=0.56.0,<1.0.0",
 ]
 
